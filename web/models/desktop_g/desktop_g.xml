@@ -1,0 +1,127 @@
+<mujoco model="SPAN Desktop G Single Arm">
+  <compiler angle="radian" meshdir="meshes" />
+  <option timestep="0.002" gravity="0 0 -9.81" />
+  <!-- Frame the arm independently of the infinite display floor. -->
+  <statistic center="0.01 0 0.15" extent="0.68" />
+  <default>
+    <!-- MuJoCo's viewer hides joint and actuator group 3 by default. -->
+    <joint group="3" />
+    <motor group="3" />
+  </default>
+  <visual>
+    <global azimuth="130" elevation="-20" />
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" width="256" height="256"
+             rgb1="0.52 0.65 0.82" rgb2="0.89 0.93 0.98" />
+    <texture name="checkerboard" type="2d" builtin="checker" width="512" height="512"
+             rgb1="0.33 0.49 0.69" rgb2="0.84 0.89 0.94" />
+    <material name="checkerboard" texture="checkerboard" texrepeat="3 3" texuniform="true" reflectance="0.12" />
+    <mesh name="ex001_6dof_arm_pvt1_arm_base_link" file="ex001_6dof_arm_pvt1_arm_base_link.STL" />
+    <mesh name="ex001_6dof_arm_pvt1_arm_link1" file="ex001_6dof_arm_pvt1_arm_link1.STL" />
+    <mesh name="ex001_6dof_arm_pvt1_arm_link2" file="ex001_6dof_arm_pvt1_arm_link2.STL" />
+    <mesh name="ex001_6dof_arm_pvt1_arm_link3" file="ex001_6dof_arm_pvt1_arm_link3.STL" />
+    <mesh name="ex001_6dof_arm_pvt1_arm_link4" file="ex001_6dof_arm_pvt1_arm_link4.STL" />
+    <mesh name="ex001_6dof_arm_pvt1_arm_link5" file="ex001_6dof_arm_pvt1_arm_link5.STL" />
+    <mesh name="ex001_6dof_arm_pvt1_arm_link6" file="ex001_6dof_arm_pvt1_arm_link6.STL" />
+    <mesh name="ex001_6dof_arm_pvt1_collision_arm_base_link" file="ex001_6dof_arm_pvt1_collision_arm_base_link.STL" />
+    <mesh name="ex001_6dof_arm_pvt1_collision_arm_link1" file="ex001_6dof_arm_pvt1_collision_arm_link1.STL" />
+    <mesh name="ex001_6dof_arm_pvt1_collision_arm_link2" file="ex001_6dof_arm_pvt1_collision_arm_link2.STL" />
+    <mesh name="ex001_6dof_arm_pvt1_collision_arm_link3" file="ex001_6dof_arm_pvt1_collision_arm_link3.STL" />
+    <mesh name="ex001_6dof_arm_pvt1_collision_arm_link4" file="ex001_6dof_arm_pvt1_collision_arm_link4.STL" />
+    <mesh name="ex001_6dof_arm_pvt1_collision_arm_link5" file="ex001_6dof_arm_pvt1_collision_arm_link5.STL" />
+    <mesh name="rm001_g1_gripper_dvt1_collision_gripper_base_link_ex001" file="rm001_g1_gripper_dvt1_collision_gripper_base_link_ex001.STL" />
+    <mesh name="rm001_g1_gripper_dvt1_collision_gripper_left_link" file="rm001_g1_gripper_dvt1_collision_gripper_left_link.STL" />
+    <mesh name="rm001_g1_gripper_dvt1_collision_gripper_right_link" file="rm001_g1_gripper_dvt1_collision_gripper_right_link.STL" />
+    <mesh name="rm001_g1_gripper_dvt1_gripper_left_link" file="rm001_g1_gripper_dvt1_gripper_left_link.STL" />
+    <mesh name="rm001_g1_gripper_dvt1_gripper_right_link" file="rm001_g1_gripper_dvt1_gripper_right_link.STL" />
+  </asset>
+  <worldbody>
+    <light name="top" pos="0 0 2" dir="0 0 -1" directional="true" />
+    <geom name="display_floor" type="plane" pos="0 0 -0.003" size="0 0 0.05"
+          material="checkerboard" contype="0" conaffinity="0" />
+    <body name="end_effector_target" mocap="true">
+      <geom type="sphere" size="0.020" rgba="0.20 0.85 0.35 0.55" contype="0" conaffinity="0" />
+      <geom type="capsule" fromto="0 0 0 0.055 0 0" size="0.0025"
+            rgba="1 0.25 0.22 1" contype="0" conaffinity="0" />
+      <geom type="capsule" fromto="0 0 0 0 0.055 0" size="0.0025"
+            rgba="0.22 0.85 0.26 1" contype="0" conaffinity="0" />
+      <geom type="capsule" fromto="0 0 0 0 0 0.055" size="0.0025"
+            rgba="0.25 0.48 1 1" contype="0" conaffinity="0" />
+    </body>
+    <body name="left_arm_base_link">
+      <geom quat="1 0 0 0" type="mesh" mesh="ex001_6dof_arm_pvt1_collision_arm_base_link" contype="0" conaffinity="0" density="0" group="3" />
+      <body name="left_arm_link1" pos="0 0 0.0613">
+        <inertial pos="0.007781 0.001096 0.024247" quat="0.705105 0.612215 0.271639 -0.232878" mass="0.250963" diaginertia="0.000478422 0.000360439 0.000259319" />
+        <joint name="left_arm_joint1" pos="0 0 0" axis="0 0 1" range="-2.7925 2.7925" actuatorfrcrange="-30 30" damping="1.5" frictionloss="0.3" armature="0.03" />
+        <geom type="mesh" mesh="ex001_6dof_arm_pvt1_collision_arm_link1" contype="1" conaffinity="15" density="0" group="3" />
+        <body name="left_arm_link2" pos="0.025 0 0.0542">
+          <inertial pos="-0.139657 -0.000494 0.003803" quat="-0.0961893 0.701135 -0.0970637 0.699811" mass="2.08541" diaginertia="0.0283177 0.0282385 0.00135397" />
+          <joint name="left_arm_joint2" pos="0 0 0" axis="0 1 0" range="0 3.6652" actuatorfrcrange="-30 30" damping="1.5" frictionloss="0.3" armature="0.03" />
+          <geom type="mesh" mesh="ex001_6dof_arm_pvt1_collision_arm_link2" contype="1" conaffinity="15" density="0" group="3" />
+          <body name="left_arm_link3" pos="-0.26 0 0">
+            <inertial pos="0.141533 -0.000155 0.061089" quat="-0.050903 0.631636 -0.0392874 0.772594" mass="0.754849" diaginertia="0.0103118 0.0101501 0.00112664" />
+            <joint name="left_arm_joint3" pos="0 0 0" axis="0 1 0" range="-2.7925 0" actuatorfrcrange="-30 30" damping="1.5" frictionloss="0.3" armature="0.03" />
+            <geom type="mesh" mesh="ex001_6dof_arm_pvt1_collision_arm_link3" contype="1" conaffinity="15" density="0" group="3" />
+            <body name="left_arm_link4" pos="0.2315 0 0.075">
+              <inertial pos="0.043658 0.00074 0.030166" quat="0.954063 0.0117935 0.299241 -0.00886633" mass="0.312243" diaginertia="0.000871976 0.000790626 0.000319508" />
+              <joint name="left_arm_joint4" pos="0 0 0" axis="0 1 0" range="-1.5708 1.5708" actuatorfrcrange="-9 9" damping="0.45" frictionloss="0.09" armature="0.009" />
+              <geom type="mesh" mesh="ex001_6dof_arm_pvt1_collision_arm_link4" contype="1" conaffinity="15" density="0" group="3" />
+              <body name="left_arm_link5" pos="0.0825 0 0.085">
+                <inertial pos="-0.004209 -0.000436 -0.063067" quat="0.68768 0.0568672 0.053775 0.721783" mass="1.08205" diaginertia="0.00131848 0.00128454 0.000429034" />
+                <joint name="left_arm_joint5" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708" actuatorfrcrange="-9 9" damping="0.45" frictionloss="0.09" armature="0.009" />
+                <geom type="mesh" mesh="ex001_6dof_arm_pvt1_collision_arm_link5" contype="1" conaffinity="15" density="0" group="3" />
+                <body name="left_arm_link6" pos="0.0395 0 -0.0945">
+                  <site name="end_effector" pos="0.217 0 -0.01" size="0.004" rgba="0.2 0.65 1 1" />
+                  <inertial pos="0.0472632 -0.0035426 0.01236" quat="0.447878 0.526563 0.305682 0.654749" mass="0.702938" diaginertia="0.0023784 0.00231945 0.000634196" />
+                  <joint name="left_arm_joint6" pos="0 0 0" axis="1 0 0" range="-1.9199 1.9199" actuatorfrcrange="-9 9" damping="0.45" frictionloss="0.09" armature="0.009" />
+                  <geom type="mesh" mesh="rm001_g1_gripper_dvt1_collision_gripper_base_link_ex001" contype="1" conaffinity="15" density="0" group="1" rgba="0.26 0.29 0.33 1" />
+                  <body name="left_arm_gripper_motor_link">
+                    <inertial pos="0 0 0" mass="0.001" diaginertia="1.6667e-10 1.6667e-10 1.6667e-10" />
+                    <joint name="left_arm_gripper" pos="0 0 0" axis="1 0 0" range="0 1.526" actuatorfrcrange="-10 10" damping="0.5" frictionloss="0.1" armature="0.01" />
+                  </body>
+                  <body name="left_arm_gripper_left_link" pos="0.077 0.025 -0.01">
+                    <inertial pos="0.037519 -0.000687236 -0.00106052" quat="0.501735 0.514224 0.485127 0.498486" mass="0.121123" diaginertia="0.000358273 0.000355516 1.31101e-05" />
+                    <joint name="left_arm_gripper_left_joint" pos="0 0 0" axis="0 0 1" range="-0.065 0.698" actuatorfrcrange="-20 20" damping="1.0" frictionloss="0.2" armature="0.02" />
+                    <geom type="mesh" mesh="rm001_g1_gripper_dvt1_collision_gripper_left_link" contype="0" conaffinity="0" density="0" group="3" />
+                    <geom type="mesh" mesh="rm001_g1_gripper_dvt1_gripper_left_link" rgba="0.26 0.29 0.33 1" contype="0" conaffinity="0" density="0" group="1" />
+                  </body>
+                  <body name="left_arm_gripper_right_link" pos="0.077 -0.025 -0.01">
+                    <inertial pos="0.0375714 0.000774946 -0.00103428" quat="0.498903 0.48513 0.513947 0.501601" mass="0.121506" diaginertia="0.000359534 0.000356767 1.31284e-05" />
+                    <joint name="left_arm_gripper_right_joint" pos="0 0 0" axis="0 0 1" range="-0.698 0.065" actuatorfrcrange="-20 20" damping="1.0" frictionloss="0.2" armature="0.02" />
+                    <geom type="mesh" mesh="rm001_g1_gripper_dvt1_collision_gripper_right_link" contype="0" conaffinity="0" density="0" group="3" />
+                    <geom type="mesh" mesh="rm001_g1_gripper_dvt1_gripper_right_link" rgba="0.26 0.29 0.33 1" contype="0" conaffinity="0" density="0" group="1" />
+                  </body>
+                  <geom type="mesh" mesh="ex001_6dof_arm_pvt1_arm_link6" rgba="0.80 0.82 0.85 1" contype="0" conaffinity="0" density="0" group="1" />
+                </body>
+                <geom type="mesh" mesh="ex001_6dof_arm_pvt1_arm_link5" rgba="0.80 0.82 0.85 1" contype="0" conaffinity="0" density="0" group="1" />
+              </body>
+              <geom type="mesh" mesh="ex001_6dof_arm_pvt1_arm_link4" rgba="0.80 0.82 0.85 1" contype="0" conaffinity="0" density="0" group="1" />
+            </body>
+            <geom type="mesh" mesh="ex001_6dof_arm_pvt1_arm_link3" rgba="0.80 0.82 0.85 1" contype="0" conaffinity="0" density="0" group="1" />
+          </body>
+          <geom type="mesh" mesh="ex001_6dof_arm_pvt1_arm_link2" rgba="0.80 0.82 0.85 1" contype="0" conaffinity="0" density="0" group="1" />
+        </body>
+        <geom type="mesh" mesh="ex001_6dof_arm_pvt1_arm_link1" rgba="0.80 0.82 0.85 1" contype="0" conaffinity="0" density="0" group="1" />
+      </body>
+      <geom type="mesh" mesh="ex001_6dof_arm_pvt1_arm_base_link" rgba="0.80 0.82 0.85 1" contype="0" conaffinity="0" density="0" group="1" />
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="act_left_arm_joint1" joint="left_arm_joint1" gear="1" ctrlrange="-30.0 30.0" forcerange="-30.0 30.0" />
+    <motor name="act_left_arm_joint2" joint="left_arm_joint2" gear="1" ctrlrange="-30.0 30.0" forcerange="-30.0 30.0" />
+    <motor name="act_left_arm_joint3" joint="left_arm_joint3" gear="1" ctrlrange="-30.0 30.0" forcerange="-30.0 30.0" />
+    <motor name="act_left_arm_joint4" joint="left_arm_joint4" gear="1" ctrlrange="-9.0 9.0" forcerange="-9.0 9.0" />
+    <motor name="act_left_arm_joint5" joint="left_arm_joint5" gear="1" ctrlrange="-9.0 9.0" forcerange="-9.0 9.0" />
+    <motor name="act_left_arm_joint6" joint="left_arm_joint6" gear="1" ctrlrange="-9.0 9.0" forcerange="-9.0 9.0" />
+    <motor name="act_left_arm_gripper" joint="left_arm_gripper" gear="1" ctrlrange="-10.0 10.0" forcerange="-10.0 10.0" />
+  </actuator>
+  <equality>
+    <joint joint1="left_arm_gripper_left_joint" joint2="left_arm_gripper" polycoef="-0.065 0.5" />
+    <joint joint1="left_arm_gripper_right_joint" joint2="left_arm_gripper" polycoef="0.065 -0.5" />
+  </equality>
+  <keyframe>
+    <!-- Keep the shoulder and elbow away from their stops at startup. -->
+    <key name="startup" qpos="0 0.35 -0.65 0.65 0.2 0 0 -0.065 0.065" />
+  </keyframe>
+</mujoco>

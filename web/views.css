@@ -1,0 +1,373 @@
+.visualDesk {
+  container: vision / inline-size;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.visionToolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 3px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.visionToolbar h2 { margin: 0; color: var(--ink); font-size: 14px; line-height: 1.4; }
+.viewModes, .viewActions { display: flex; align-items: center; gap: 3px; }
+.viewModes {
+  background: #f1f1f1;
+  padding: 2px;
+  border-radius: 7px;
+}
+.viewModes button, .viewActions .viewTool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  min-width: 28px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  padding: 2px 9px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.viewModes button[aria-pressed="true"] {
+  background: var(--surface, #fff);
+  border-color: var(--line);
+  box-shadow: 0 1px 2px #20243d0d;
+  color: var(--ink);
+}
+.viewActions { margin-left: auto; }
+.viewActions .viewTool { padding: 4px; }
+.viewActions .viewTool:has(span) { padding: 4px 7px; }
+.viewActions .viewTool[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
+.viewModes button:enabled:hover, .viewActions button:enabled:hover { color: var(--accent); background: var(--accent-soft); }
+.viewModes button:disabled, .viewActions button:disabled { opacity: .43; }
+@media (max-width: 1150px) { #camSwap .swapLabel { display: none; } }
+.vIcon { display: block; width: 16px; height: 16px; flex: none; }
+.visionToolbar { position: relative; z-index: 3; }
+.viewSettings { position: relative; flex: none; }
+.viewSettings summary {
+  display: flex; align-items: center; gap: 5px; padding: 4px 7px;
+  border: 1px solid var(--line); border-radius: 5px; color: var(--ink);
+  font-family: inherit; font-size: 12px; font-weight: 550;
+  min-height: 28px; cursor: pointer; list-style: none; white-space: nowrap;
+}
+.viewSettings summary::-webkit-details-marker { display: none; }
+.viewSettings[open] summary, .viewSettings summary:hover { background: var(--accent-soft); color: var(--accent); }
+.viewSettings summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.viewSettingsSheet {
+  position: absolute; top: calc(100% + 5px); right: 0; width: 215px; padding: 12px;
+  border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px #1b234124;
+  background: var(--surface); color: var(--ink);
+}
+.viewSettingsSheet strong { display: block; margin-bottom: 6px; font-size: 13px; }
+.viewSettingsSheet small { display: block; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 6px; color: var(--muted); font-size: 11px; }
+.viewSettingsSheet label { display: flex; align-items: center; gap: 8px; margin: 0; min-height: 30px; font-weight: 500; cursor: pointer; }
+.viewSettingsSheet input[type=checkbox] { margin: 0; }
+.viewEmpty { display: grid; align-content: center; justify-items: center; gap: 10px; background: var(--bg); color: var(--muted); }
+.viewEmpty strong { font-size: 14px; font-weight: 550; }
+.viewEmpty button { color: var(--accent); font-size: 12px; }
+.viewDeck {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  background: #e6e8ee;
+  isolation: isolate;
+}
+.viewTile {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  background: #eff0f3;
+}
+.viewTile .stage, .viewTile > img, #liveImg, .dualTile > canvas, .poseTile canvas {
+  display: block;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+}
+.poseTile .stage { position: absolute; inset: 0; }
+.poseTile canvas { touch-action: none; }
+.cameraTile { background: #242831; }
+.cameraTile > img, #liveImg {
+  background: #242831;
+  color: #fff;
+  object-fit: contain;
+}
+.tileLabel, .tileInfo, .moveTip {
+  position: absolute;
+  z-index: 1;
+  left: 10px;
+  color: white;
+  pointer-events: none;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.tileLabel {
+  top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #161616db;
+  font-weight: 550;
+}
+.tileLabel .vIcon { width: 14px; height: 14px; }
+.tileInfo, .moveTip {
+  bottom: 10px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #252525c9;
+  font-size: 10px;
+}
+.moveTip { left: auto; right: 10px; bottom: auto; top: 10px; }
+.singleDeck > .viewTile { position: absolute; inset: 0; }
+.singleDeck[data-primary="pose"] > .cameraTile, .singleDeck[data-primary="camera"] > .poseTile {
+  z-index: 2;
+  inset: auto 14px 14px auto;
+  width: clamp(130px, 30%, 350px);
+  height: auto;
+  max-height: 43%;
+  aspect-ratio: 1.65;
+  background: #edefef;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  box-shadow: 0 3px 16px #1a20363b;
+}
+.singleDeck[data-primary="pose"] .cameraTile .tileLabel, .singleDeck[data-primary="camera"] .poseTile .tileLabel {
+  top: 5px;
+  left: 5px;
+  padding: 3px 5px;
+  font-size: 10px;
+}
+.singleDeck[data-primary="pose"] .cameraTile .tileInfo, .singleDeck[data-primary="camera"] .poseTile .tileInfo {
+  left: 5px;
+  bottom: 5px;
+}
+.tileActivate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  padding: 0;
+}
+.tileActivate > .vIcon, .tileExpand {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 22px;
+  height: 22px;
+  padding: 3px;
+  border-radius: 4px;
+  color: white;
+  background: #252836aa;
+}
+.tileActivate:focus-visible, .dualTile:focus-visible { outline: 3px solid var(--brand-violet); outline-offset: -3px; }
+.tileActivate:hover { background: transparent; box-shadow: inset 0 0 0 2px var(--brand-violet); }
+.visualDesk .joints {
+  padding: 4px;
+  border-top: 1px solid var(--line);
+}
+.jointReadoutRow {
+  display: grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  align-items: center;
+}
+.joints:has(.jointReadoutArm) {
+  display: grid;
+  grid-template-columns: max-content repeat(6, minmax(0, 1fr));
+}
+.jointReadoutRow:has(.jointReadoutArm) {
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+.jointReadoutRow + .jointReadoutRow {
+  border-top: 1px solid var(--line);
+  margin-top: 3px;
+  padding-top: 3px;
+}
+.jointReadoutArm {
+  padding-inline: 4px 10px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.joints .joint {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px;
+  padding: 0 2px;
+  border-right: 1px solid var(--line);
+  font: 12px var(--mono);
+  white-space: nowrap;
+}
+.joints .joint:last-child { border-right: 0; }
+.joints .joint small { color: var(--muted); font-size: 10px; }
+.dualDeck {
+  display: grid;
+  grid-template: repeat(2,minmax(0,1fr)) / repeat(2,minmax(0,1fr));
+  gap: 3px;
+  background: #d3d3d3;
+}
+.dualDeck[data-count="1"] { grid-template: minmax(0,1fr) / minmax(0,1fr); }
+.dualDeck[data-layout="quad"][data-count="2"] { grid-template-rows: minmax(0,1fr); }
+.dualDeck[data-layout="quad"][data-count="3"] > .dualTile:first-child:not([hidden]),
+.dualDeck[data-layout="quad"][data-count="3"] > .dualTile[hidden]:first-child + .dualTile { grid-column: 1 / -1; }
+.dualDeck[data-layout="focus"] { grid-template: repeat(var(--view-secondary-count,3),minmax(0,1fr)) / minmax(0,2.4fr) minmax(0,1fr); }
+.dualDeck[data-layout="focus"] .dualTile { grid-column: 2; }
+.dualDeck[data-layout="focus"] .dualTile.isPrimary { grid-column: 1; grid-row: 1 / -1; }
+.dualTile { border: 0; border-radius: 0; padding: 0; cursor: pointer; }
+.dualTile > canvas { pointer-events: none; }
+.dualTile:hover .tileExpand, .tileActivate:hover > .vIcon { background: var(--accent); }
+.dualTile.isPrimary .tileExpand { display: none; }
+.dualDeck[data-layout="focus"] .dualTile:not(.isPrimary) .tileLabel { top: 5px; left: 5px; }
+.previewCaption, .previewControlHint {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.previewCaption { padding: 4px 12px; display: flex; align-items: center; gap: 7px; }
+.previewDot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand-violet); }
+.previewControlHint { margin: 0 14px; }
+.previewMessage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  max-width: 95%;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #fff;
+  text-align: center;
+  color: var(--ink);
+  font-size: 13px;
+  pointer-events: none;
+}
+@media (max-width: 1100px) {
+  .visionToolbar { padding: 2px 10px; gap: 6px 9px; }
+  .visualDesk .joints, .previewCaption { padding-block: 2px; }
+}
+@media (max-width: 850px) {
+  .joints .joint { flex-direction: column; align-items: center; gap: 2px; }
+}
+@media (max-width: 540px) {
+  .viewSettings summary span { display: none; }
+  .viewSettings summary { padding: 4px; }
+  .visionToolbar { gap: 4px 7px; }
+  .visionToolbar h2 { font-size: 12px; }
+  .viewModes button { padding: 2px 6px; }
+  .viewActions .viewTool span { display: none; }
+  .singleDeck[data-primary="pose"] > .cameraTile, .singleDeck[data-primary="camera"] > .poseTile { width: 35%; inset: auto 8px 8px auto; }
+  .joints .joint { font-size: 10px; }
+  .tileLabel { font-size: 10px; }
+}
+
+/* Panel width can change independently of the browser when the divider moves. */
+@container vision (max-width: 530px) {
+  .joints .joint { flex-direction: column; align-items: center; gap: 2px; }
+  .viewActions .viewTool span, #camSwap .swapLabel { display: none; }
+  .viewSettings { position: static; }
+  .viewSettingsSheet { right: 6px; }
+}
+@container vision (max-width: 440px) {
+  .visionToolbar { gap: 4px 7px; }
+  .viewSettings summary span { display: none; }
+  .viewSettings summary { padding-inline: 5px; }
+}
+
+/* Connection health is independent of device mode and recording status. */
+.deviceCopy { display: grid; justify-items: start; text-align: left; line-height: 1.2; }
+.deviceCopy small { margin-top: 2px; color: var(--muted); font-size: 10px; }
+.deviceBtn[data-connection="connecting"] .dot, .deviceBtn[data-connection="offline"] .dot { background: #727681; }
+.deviceBtn[data-connection="waiting"] .dot { background: #b9770b; }
+.deviceBtn[data-connection="offline"]:disabled, .deviceBtn[data-connection="connecting"]:disabled { opacity: 1; }
+.cameraTile .cameraStatus {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  padding: 20px 6px; color: #f1f1f3; background: #25262b;
+  text-align: center; font-size: clamp(11px, 1.1vw, 14px); line-height: 1.3;
+}
+
+.pairedCamera > :is(#liveImg, #cameraStatus, .tileLabel, #camLabel) {
+  display: none;
+}
+.wristPair:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  height: 100%;
+  gap: 2px;
+  background: #242831;
+}
+.singleDeck.wristLayout[data-primary="camera"]:not([hidden]) {
+  display: grid;
+  grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 2px;
+}
+.singleDeck.wristLayout[data-primary="camera"] > .viewTile {
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.singleDeck.wristLayout[data-primary="camera"] > .poseTile {
+  order: 1;
+}
+.singleDeck.wristLayout[data-primary="pose"] > .pairedCamera {
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+.singleDeck.wristLayout[data-primary="pose"] .wristPair:not([hidden]) {
+  display: block;
+  background: transparent;
+}
+.singleDeck.wristLayout[data-primary="pose"] [data-wrist] {
+  position: absolute;
+  bottom: 14px;
+  width: clamp(130px, 30%, 350px);
+  max-width: calc(50% - 20px);
+  max-height: 43%;
+  aspect-ratio: 1.65;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  box-shadow: 0 3px 16px #1a20363b;
+}
+.singleDeck.wristLayout[data-primary="pose"] [data-wrist="left"] { left: 14px; }
+.singleDeck.wristLayout[data-primary="pose"] [data-wrist="right"] { right: 14px; }
+.singleDeck.wristLayout[data-primary="pose"] .pairedCamera > .tileActivate {
+  right: 20px;
+  bottom: 20px;
+  pointer-events: auto;
+}
+@media (max-width: 540px) {
+  .singleDeck.wristLayout[data-primary="pose"] [data-wrist] { width: 35%; bottom: 8px; }
+  .singleDeck.wristLayout[data-primary="pose"] [data-wrist="left"] { left: 8px; }
+  .singleDeck.wristLayout[data-primary="pose"] [data-wrist="right"] { right: 8px; }
+  .singleDeck.wristLayout[data-primary="pose"] .pairedCamera > .tileActivate { right: 14px; bottom: 14px; }
+}

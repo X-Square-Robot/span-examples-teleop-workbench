@@ -1,0 +1,305 @@
+<!doctype html><html lang="zh-CN" data-setup-language=""><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VR 遥操数采工作台</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/views.css"><link rel="stylesheet" href="/controls.css"><link rel="icon" type="image/svg+xml" href="/xsquare-icon.svg"></head>
+<body>
+<header class="top">
+  <div class="topBrand"><div class="brand"><img id="brandLogo" src="/xsquare-zh.png" height="26" alt="自变量"></div><span class="topline"></span><span class="topname">VR 遥操数采工作台</span></div>
+  <nav class="workspaceNav" aria-label="主导航">
+    <button type="button" id="workbenchPage" aria-current="page" aria-controls="shell">工作台</button>
+    <button type="button" id="localData" aria-controls="libraryPage">本地数据</button>
+  </nav>
+  <div class="right">
+    <button type="button" id="captureSettings" aria-haspopup="dialog"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h4l1 3 3 1 2 3-2 2v4l-4 2-2-2-3 2-4-2v-4L1 9l2-3 4-1z M10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg><span>设置</span></button>
+    <button type="button" id="workbenchHelp" aria-haspopup="dialog"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16z M8 7a2 2 0 1 1 3 2c-1 1-1 1-1 2m0 3h.01"/></svg><span>帮助</span></button>
+    <button type="button" id="language" class="languageBtn" lang="en" aria-label="Switch to English">English</button>
+  </div>
+</header>
+<div class="shell" id="shell"><div class="railWrap"><aside id="taskRail"><div class="asidehead"><strong>本地任务</strong><span id="taskCount" class="count">0</span></div><button id="newTask" class="primary wide"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg><span>新建任务</span></button><div id="taskList"></div><div class="asidefoot"><i class="dot"></i> 本地工作区 <small>SPAN · Arm-6A</small></div></aside>
+<button type="button" id="taskToggle" class="railToggle" aria-controls="taskRail" aria-expanded="true" aria-label="收起任务栏" title="收起任务栏"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m9.5 4.5-3.5 3.5 3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<main><div class="heading"><div><div class="overline">SPAN Arm-6A <span>/</span> <span id="armVariant">单臂</span></div><h1>VR 遥操数采工作台</h1></div><div class="compactNav" role="group" aria-label="工作区面板">
+  <button type="button" id="showVision" aria-pressed="true" aria-controls="singleDeck dualDeck">观察视图</button>
+  <button type="button" id="showLibrary" aria-pressed="false" aria-controls="taskInfo recordListTitle">任务与数据</button>
+</div></div>
+<div id="error" class="error workbenchAlert" hidden>
+  <span id="errorMessage" role="alert"></span>
+  <button id="dismissError" type="button" class="close" aria-label="关闭" title="关闭">×</button>
+</div>
+<div class="workspace" id="workspace">
+<section class="visualDesk card" id="visionPane" aria-labelledby="visionTitle">
+  <div class="visionToolbar">
+    <h2 id="visionTitle">机械臂视野</h2>
+    <div class="viewModes" role="group" aria-label="工作台视图" hidden>
+      <button type="button" id="singleMode" aria-pressed="true">单臂</button>
+      <button type="button" id="dualMode" aria-pressed="false" disabled hidden>双臂预览</button>
+    </div>
+    <div id="singleTools" class="viewActions">
+      <button type="button" class="viewTool" id="camSwap" title="交换主视图" aria-label="交换主视图"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h13m-3.5-3.5L16 6l-3.5 3.5M17 14H4m3.5-3.5L4 14l3.5 3.5"/></svg><span class="swapLabel">交换主视图</span></button>
+    </div>
+    <div class="visionActions">
+    <div id="dualTools" class="viewActions" role="group" aria-label="双臂画面布局" hidden>
+      <button type="button" class="viewTool" id="quadLayout" aria-pressed="true" title="四宫格" aria-label="四宫格"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><span>四宫格</span></button>
+      <button type="button" class="viewTool" id="focusLayout" aria-pressed="false" title="一大三小" aria-label="一大三小"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="10" height="14" rx="1"/><path d="M15 3h3v3h-3z M15 8.5h3v3h-3z M15 14h3v3h-3z"/></svg><span>一大三小</span></button>
+    </div>
+    <details class="viewSettings" id="viewSettings">
+      <summary id="viewSettingsToggle" aria-label="影像设置" title="影像设置"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h4m5 0h5M3 14h8m4 0h2"/><circle cx="9.5" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg><span id="viewSettingsLabel">影像设置</span><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></summary>
+      <div class="viewSettingsSheet" role="group" aria-label="显示的画面">
+        <strong>显示的画面</strong>
+        <div id="viewSources"></div>
+        <small>仅调整工作台显示，录制内容以采集设置为准。</small>
+      </div>
+    </details>
+    </div>
+    <div id="visionModel" class="visionModel"><b id="visionModelName">SPAN Arm-6A</b><span id="visionMode"></span></div>
+  </div>
+  <div class="viewEmpty" id="viewEmpty" hidden><strong>当前未显示任何画面</strong><button id="chooseViews" type="button">选择显示画面</button></div>
+  <div class="viewDeck singleDeck" id="singleDeck" data-primary="pose">
+    <div class="viewTile poseTile" id="poseTile">
+      <div class="stage"><canvas id="arm" aria-label="机械臂姿态视图"></canvas></div>
+      <span class="tileLabel"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 2 7 4v8l-7 4-7-4V6z M3 6l7 4 7-4 M10 10v8"/></svg><span id="overallViewLabel">整体视角</span></span><span class="tileInfo" id="viewTag">演示姿态</span>
+      <div id="moveTip" class="moveTip" hidden>左右拖动可调整演示姿态</div>
+      <button class="tileActivate" type="button" id="focusPose" title="放大机械臂仿真" aria-label="放大机械臂仿真" hidden><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 3.5h5v5m0-5-6 6M8.5 16.5h-5v-5m0 5 6-6"/></svg></button>
+    </div>
+    <div class="viewTile cameraTile" id="cameraBox">
+      <canvas id="liveImg" role="img" aria-label="腕部相机画面" hidden></canvas><span id="cameraStatus" class="cameraStatus" role="status">等待相机画面</span><span class="tileLabel"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="10" rx="2"/><path d="m6 6 1-2h6l1 2"/><circle cx="10" cy="11" r="2.5"/></svg><span>腕部相机</span></span>
+      <span class="tileInfo" id="camLabel">模拟画面</span>
+      <div id="wristPair" class="wristPair" hidden>
+        <div class="viewTile cameraTile" data-wrist="left">
+          <img alt="" hidden><span class="tileLabel"><span>左腕相机</span></span>
+          <span class="cameraStatus" role="status">等待相机画面</span>
+        </div>
+        <div class="viewTile cameraTile" data-wrist="right">
+          <img alt="" hidden><span class="tileLabel"><span>右腕相机</span></span>
+          <span class="cameraStatus" role="status">等待相机画面</span>
+        </div>
+      </div>
+      <button class="tileActivate" type="button" id="focusCamera" title="放大腕部相机" aria-label="放大腕部相机"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 3.5h5v5m0-5-6 6M8.5 16.5h-5v-5m0 5 6-6"/></svg></button>
+    </div>
+  </div>
+  <div class="viewDeck dualDeck" id="dualDeck" data-layout="quad" hidden>
+    <button type="button" class="viewTile dualTile" data-view="left" aria-label="放大左腕相机">
+      <canvas id="dualLeft" aria-hidden="true"></canvas><img id="dualLiveLeft" alt="" hidden><span class="previewMessage" id="dualMissingLeft" hidden></span><span class="tileLabel"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="10" rx="2"/><path d="m6 6 1-2h6l1 2"/><circle cx="10" cy="11" r="2.5"/></svg><span>左腕相机</span></span><span class="tileExpand"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 3.5h5v5m0-5-6 6M8.5 16.5h-5v-5m0 5 6-6"/></svg></span>
+    </button>
+    <button type="button" class="viewTile dualTile" data-view="head" aria-label="放大头部相机">
+      <canvas id="dualHead" aria-hidden="true"></canvas><img id="dualLiveHead" alt="" hidden><img id="dualDemoHead" src="/dual-demo-head.webp" alt="" hidden><span id="dualDemoHeadLabel" class="tileInfo" hidden>模拟画面</span><span class="previewMessage" id="dualMissingHead" hidden></span><span class="tileLabel"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="10" rx="2"/><path d="m6 6 1-2h6l1 2"/><circle cx="10" cy="11" r="2.5"/></svg><span>头部相机</span></span><span class="tileExpand"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 3.5h5v5m0-5-6 6M8.5 16.5h-5v-5m0 5 6-6"/></svg></span>
+    </button>
+    <button type="button" class="viewTile dualTile" data-view="right" aria-label="放大右腕相机">
+      <canvas id="dualRight" aria-hidden="true"></canvas><img id="dualLiveRight" alt="" hidden><span class="previewMessage" id="dualMissingRight" hidden></span><span class="tileLabel"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="10" rx="2"/><path d="m6 6 1-2h6l1 2"/><circle cx="10" cy="11" r="2.5"/></svg><span>右腕相机</span></span><span class="tileExpand"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 3.5h5v5m0-5-6 6M8.5 16.5h-5v-5m0 5 6-6"/></svg></span>
+    </button>
+    <button type="button" class="viewTile dualTile" data-view="pose" aria-label="放大双臂仿真">
+      <canvas id="dualPose" aria-hidden="true"></canvas><canvas id="dualLivePose" aria-label="双臂姿态" hidden></canvas><span class="previewMessage" id="dualMissingPose" hidden></span><span class="tileLabel"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 2 7 4v8l-7 4-7-4V6z M3 6l7 4 7-4 M10 10v8"/></svg><span>双臂仿真</span></span><span class="tileExpand"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 3.5h5v5m0-5-6 6M8.5 16.5h-5v-5m0 5 6-6"/></svg></span>
+    </button><span id="previewLoading" class="previewMessage" role="status" hidden></span>
+  </div>
+  <div class="joints" id="joints"></div>
+  <div id="previewCaption" class="previewCaption" hidden><span class="previewDot"></span>双臂模拟画面</div>
+  <div class="inputTools" aria-label="设备连接与输入">
+    <button class="deviceBtn" id="device" data-connection="connecting" disabled><i class="dot" aria-hidden="true"></i><span class="deviceCopy"><span id="deviceName">设备</span><small id="deviceConnection" role="status">正在连接</small></span><span class="v" aria-hidden="true"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></span></button>
+    <button type="button" id="workbenchControls" aria-haspopup="dialog"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h16M2 14h16M6 3v6m7 2v6"/></svg><span id="workbenchControlsLabel">设备与控制</span></button>
+    <details id="vrPreview" class="inputFeedback">
+      <summary id="vrPreviewOpen"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 10 3 0 2-5 3 10 2-5h6"/></svg><span>输入反馈</span><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg><span id="vrPreviewStatus" role="status"></span></summary>
+      <div class="inputFeedbackBody">
+        <pre id="vrPreviewData"></pre>
+        <div class="buttons">
+          <button type="button" id="vrPreviewStart">连接 PICO</button>
+          <button type="button" id="vrPreviewStop" disabled>断开 PICO</button>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+<div id="workspaceDivider" class="workspaceDivider" role="separator" tabindex="0"
+     aria-orientation="vertical" aria-controls="visionPane" aria-label="影像区宽度"
+     aria-valuemin="50" aria-valuenow="75" aria-valuemax="100"
+     title="拖动或按左右方向键调整宽度，双击恢复默认布局">
+  <span class="splitReadout" aria-hidden="true"></span>
+</div>
+<div class="ctrlcol"><section class="controls card" aria-labelledby="controlsTitle">
+  <div class="cardhead"><h2 id="controlsTitle">遥操控制</h2><span id="vrTrackingSummary" class="phase" hidden></span></div><div class="operationStatus"><span>机械臂状态</span><strong id="opStatus">待就绪</strong></div><div id="dualFollowStatus" class="dualFollowStatus" hidden></div>
+  <p id="previewControlHint" class="previewControlHint" hidden>切回单臂工作台即可采集。</p>
+  <div class="buttons armActions">
+    <button type="button" id="teleopToggle" class="primary" hidden><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7M6 4a7 7 0 1 0 8 0"/></svg><span id="teleopLabel">开始遥操</span></button>
+    <button type="button" id="drag" class="primary" hidden>开始拖拽</button>
+    <button type="button" id="home" class="resetButton"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a6 6 0 1 1 0 4m0-8v4h4"/></svg><span id="homeLabel">一键回正</span></button>
+  </div>
+<div id="dualReadiness" class="armReadiness" hidden></div>
+</section>
+<section class="recordControls card" aria-labelledby="recordHeading">
+  <div class="recorderBar">
+    <h2 id="recordHeading">录制控制</h2>
+    <div id="recordIndicator" data-state="idle">
+      <div class="recorderStatus"><span class="recordLight" aria-hidden="true"></span><span id="recordState" role="status">未录制</span></div>
+      <span id="time" role="timer" aria-label="录制时长">00:00:00</span>
+    </div>
+  </div>
+  <div id="captureButtons" class="captureActions">
+    <button type="button" id="record" class="record"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16z M10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><span id="recordLabel">开始录制</span></button>
+    <button type="button" id="mark" class="markerButton" aria-keyshortcuts="Space"><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17V3c4-4 8 4 12 0v8c-4 4-8-4-12 0"/></svg><span>打点</span></button>
+  </div>
+  <p class="hint" id="recordHint" hidden></p>
+  <div class="markerBar" id="vrMarkerNoteRow" hidden>
+    <span id="vrMarkerNoteLabel">标记备注（选填）</span>
+    <input type="text" id="vrMarkerNote" aria-labelledby="vrMarkerNoteLabel" aria-describedby="vrMarkerNoteCount vrMarkerNoteError" autocomplete="off">
+    <span id="vrMarkerNoteCount" class="noteCount">0 / 99</span>
+    <span id="vrMarkerNoteError" class="formerror" role="alert"></span>
+  </div>
+  <div class="markerBar" id="markerBar" hidden><span class="subtle" id="markerCount" role="status"></span></div>
+<section id="markerPause" class="markerPause" aria-labelledby="pendingMarkerTitle" hidden>
+  <div class="noteHead"><strong id="pendingMarkerTitle"></strong><span id="markerNoteCount"></span></div>
+  <label for="markerNote">标记备注（选填）</label><input id="markerNote" type="text" autocomplete="off" aria-describedby="markerKeyHelp markerNoteCount markerNoteError">
+  <p class="hint" id="markerKeyHelp">空格继续录制；输入空格请按 Shift + 空格。</p>
+  <div id="markerNoteError" class="formerror" role="alert"></div>
+  <button id="resumeMarker" type="button" class="primary" aria-keyshortcuts="Space">继续录制</button>
+</section>
+</section>
+<section id="taskInfo" class="taskInfo card" aria-labelledby="taskInfoTitle">
+  <div class="cardhead"><h2 id="taskInfoTitle">当前任务</h2><span id="currentTaskName" class="currentTaskName">—</span><button id="taskDetails" type="button" class="cardAction" aria-expanded="false" aria-controls="taskInfoScroll"><span>详情</span><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></button></div>
+  <div class="taskInfoScroll" id="taskInfoScroll" hidden role="region" aria-labelledby="taskInfoTitle" tabindex="0">
+    <p id="taskInfoEmpty" class="empty">尚未选择任务</p>
+    <dl id="taskFields" hidden>
+      <dt>任务名称</dt><dd id="taskBadge"></dd><dt>构型</dt><dd id="taskSku"></dd>
+      <dt>任务描述</dt><dd id="taskDesc"></dd>
+      <dt>创建时间</dt><dd id="taskCreated"></dd>
+      <dt>保存目录</dt><dd id="taskPath"></dd>
+    </dl>
+    <button type="button" id="openFolder" class="cardAction" aria-label="打开任务文件夹"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" aria-hidden="true"><path d="M2 5a1 1 0 0 1 1-1h4l2 2h7a1 1 0 0 1 1 1v2H6a1 1 0 0 0-1 .7L3 15H2z"/><path d="M3 15.7 5.8 9H18l-2.8 6.7z"/></svg><span>打开文件夹</span></button>
+  </div>
+</section>
+<section class="records card" aria-labelledby="recordListTitle"><div class="cardhead"><div class="inline"><h2 id="recordListTitle">最近录制</h2><span class="count" id="recordCount">0</span></div><div class="tools"><button type="button" id="viewAllRecords" class="cardAction"><span>查看全部</span><svg class="vIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button></div></div><div class="recentList" role="region" aria-labelledby="recordListTitle" tabindex="0"><ul id="episodes"></ul><p class="empty" id="recordEmpty">当前任务暂无录制</p></div></section></div></div></main></div>
+<dialog id="createDlg"><form id="createForm"><div class="dlghead"><h2>新建本地任务</h2><button type="button" class="close" aria-label="关闭" data-close>×</button></div><label>任务名称<input required id="name" aria-describedby="taskNameCount taskNameError" autocomplete="off" placeholder="例如：抓取杯子"></label><div id="taskNameCount" class="noteCount">0 / 80</div><div id="taskNameError" class="formerror" role="alert"></div><label>构型<input id="createSku" readonly></label><label>任务描述 <small>选填</small><textarea id="description" rows="3" maxlength="200" placeholder="例如：抓住花茎，将花插入花瓶并松开夹爪。"></textarea></label><label>数据保存位置<div class="inputrow"><input required id="rootPath"><button type="button" id="choose">选择目录</button></div></label><p class="hint">将按创建时间和任务名称生成文件夹；每次录制保存一条 Episode。</p><p class="formerror" id="createError"></p><div class="dlgfoot"><button type="button" data-close>取消</button><button class="primary">创建任务</button></div></form></dialog>
+<dialog id="editDlg" aria-labelledby="editTitle">
+  <form id="editForm">
+    <div class="dlghead"><h2 id="editTitle">编辑任务</h2><button type="button" class="close" aria-label="关闭" data-close>×</button></div>
+    <label>任务名称<input id="editName" readonly></label>
+    <label>任务描述 <small>选填</small><textarea id="editDesc" rows="3" maxlength="200"></textarea></label>
+    <p id="editError" class="formerror" role="alert"></p>
+    <div class="dlgfoot"><button type="button" data-close>取消</button><button class="primary">保存</button></div>
+  </form>
+</dialog>
+<section id="libraryPage" class="libraryPage" aria-labelledby="libraryTitle" hidden>
+  <div class="cardhead"><h2 id="libraryTitle">本地数据</h2></div>
+  <div id="libraryEmpty" class="empty" hidden>还没有本地任务目录。</div>
+  <div id="libraryBody" class="libraryBody">
+    <nav id="folders" aria-label="任务目录列表"></nav>
+    <section class="folderDetail">
+      <div class="cardhead"><div><h2 id="folderName"></h2><span id="folderStatus" class="subtle"></span></div><div class="tools"><button type="button" id="exportLeRobot" class="smallbtn" disabled>导出 LeRobot v3.0</button><button id="exportOriginal" class="smallbtn" type="button" disabled>导出原始录制</button><button id="folderOpen" class="smallbtn">打开文件夹</button><button id="folderDeleteSelected" class="link danger" type="button" disabled>删除所选</button><button id="folderClear" class="link danger" hidden>清理目录</button></div></div>
+      <div id="folderPath" class="folderPath"></div><div id="folderDesc" class="folderDesc" hidden></div>
+      <div class="tablewrap"><table><thead><tr><th><input id="folderSelectAll" type="checkbox" aria-label="全选录制" disabled></th><th>Episode</th><th>开始录制时间</th><th>时长</th><th>操作</th></tr></thead><tbody id="folderEpisodes"></tbody></table><div id="folderEmpty" class="empty"></div></div>
+    </section>
+  </div><p id="libraryError" role="alert" class="formerror"></p>
+</section>
+<dialog id="captureDlg" aria-labelledby="captureTitle">
+  <form id="captureForm">
+    <div class="dlghead"><h2 id="captureTitle">工作台设置</h2><button type="button" class="close" aria-label="关闭采集设置" data-close>×</button></div>
+    <div class="settingsTabs" role="tablist" aria-label="工作台设置">
+      <button type="button" role="tab" id="captureTab" aria-selected="true" aria-controls="capturePanel">采集内容</button>
+      <button type="button" role="tab" id="recordOptionsTab" aria-selected="false" aria-controls="recordOptionsPanel" tabindex="-1">录制设置</button>
+    </div>
+    <section id="capturePanel" role="tabpanel" aria-labelledby="captureTab">
+      <p class="hint" id="captureIntro">此设置适用于本机的所有任务，从下一条录制生效。</p>
+      <div id="captureChannels" class="streamCards"></div>
+      <p class="hint" id="captureHelp"></p>
+    </section>
+    <section id="recordOptionsPanel" role="tabpanel" aria-labelledby="recordOptionsTab" hidden>
+      <label class="markerSetting">
+        <span>开始录制时自动开启遥操<small>开录时从当前姿态进入 VR 遥操。关闭时需先手动开始遥操。</small></span>
+        <input type="checkbox" id="vrAutoStart" role="switch">
+      </label>
+      <label class="markerSetting">
+        <span>结束录制前自动回正<small>VR 遥操中，松开侧键再结束录制。录入回正过程，保存后保持遥操。</small></span>
+        <input type="checkbox" id="vrHomeBeforeStop" role="switch">
+      </label>
+    </section>
+    <p class="formerror" role="alert" id="captureError"></p>
+    <div class="dlgfoot"><button id="captureCancel" type="button" data-close>关闭</button><button id="saveCapture" type="submit" class="primary">保存</button></div>
+  </form>
+</dialog>
+<dialog id="deviceDlg"><div class="dlghead"><h2>设备模式</h2><button class="close" aria-label="关闭" data-close>×</button></div><button class="option" id="chooseDemo"><b>演示设备</b><small>使用虚拟六轴臂和腕部相机，可完整录制、回放和导出。</small></button><button class="option" id="chooseReal"><b>真实设备 · SPAN</b><small>通过 SDK 按当前 SKU 的设备配置连接。</small></button><p class="hint">连接真机会使能电机。请核对套组、设备参数和周边空间后连接。</p><div id="deviceError" class="formerror"></div></dialog>
+<dialog id="confirmDlg"><div class="dlghead"><h2 id="confirmTitle"></h2><button class="close" aria-label="关闭" data-close>×</button></div><p id="confirmText"></p><div class="dlgfoot"><button data-close>取消</button><button id="confirmYes" class="primary">确认</button></div></dialog>
+<dialog id="playDlg" class="playdlg"><div class="dlghead"><div><span class="overline">录制回放</span><h2 id="playTitle"></h2><small id="playContext" class="subtle"></small></div><button class="close" aria-label="关闭" data-close>×</button></div><div class="playviews" id="playViews"><div><span id="playCameraLabel">腕部相机</span><div id="cameraMissing" class="replayMissing" hidden></div><img id="playImage" alt="录制腕部画面"></div><div id="playRightWrist" hidden><span id="playRightWristLabel">右腕相机</span><div id="playRightWristMissing" class="replayMissing" hidden></div><img id="playRightWristImage" alt="右腕相机" hidden></div><div id="playHead" hidden><span id="playHeadLabel">头部相机</span><div id="playHeadMissing" class="replayMissing" hidden></div><img id="playHeadImage" alt="头部相机" hidden></div><div id="playPoseView"><span>机械臂姿态</span><div id="poseMissing" class="replayMissing" hidden></div><canvas id="playArm" aria-label="回放姿态"></canvas></div></div><div id="playExtraCameras" class="control-cameras"></div>
+<div class="transport">
+  <button id="playToggle" class="primary">播放</button>
+  <span id="playTime"></span>
+  <div class="playScrubber">
+    <input id="timeline" type="range" min="0" step=".01" value="0" aria-label="回放时间轴">
+    <div id="markerTicks" class="markerTicks" hidden></div>
+  </div>
+  <select id="speed" aria-label="回放速度"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+</div>
+<section class="playSamples" aria-labelledby="playSamplesTitle">
+  <div class="cardhead"><h2 id="playSamplesTitle">采样数据</h2><select id="playChartField" aria-label="采样曲线字段"></select></div>
+  <div id="playChartPlot" class="playChartPlot">
+    <canvas id="playChart" aria-hidden="true"></canvas><span id="playChartCursor" aria-hidden="true"></span>
+  </div>
+  <p id="playChartEmpty" class="hint" hidden>本条录制没有可绘制的数值样本。</p>
+  <div id="playChartLegend" class="playChartLegend"></div>
+  <details class="playSampleDetails">
+    <summary>样本详情</summary>
+    <pre id="playExtraState" hidden></pre>
+    <div id="playReadouts" class="playReadouts"></div>
+  </details>
+  <small id="playRate" class="subtle"></small><details id="playRateDetails" hidden><summary>采样明细</summary><div class="tablewrap"><table><thead><tr><th>采集通道</th><th>目标频率</th><th>实际频率</th><th>样本数</th></tr></thead><tbody id="playRateRows"></tbody></table></div></details>
+</section>
+<section class="playMarkerSection" aria-labelledby="playMarkerTitle">
+  <div class="inline"><h2 id="playMarkerTitle">标记点</h2><span class="count" id="playMarkerCount">0</span></div>
+  <div id="playMarkers"></div>
+</section></dialog>
+<dialog id="markerEditDlg" aria-labelledby="editMarkerTitle"><form id="markerEditForm">
+  <div class="dlghead"><h2 id="editMarkerTitle">编辑标记备注</h2><button type="button" class="close" aria-label="关闭" data-close>×</button></div>
+  <div id="editMarkerLabel" class="subtle"></div>
+  <label for="editMarkerNote">标记备注（选填）</label><textarea id="editMarkerNote" rows="3" aria-describedby="editMarkerCount markerEditError"></textarea>
+  <div id="editMarkerCount" class="noteCount"></div><p id="markerEditError" class="formerror" role="alert"></p>
+  <div class="dlgfoot"><button type="button" data-close>取消</button><button class="primary" id="saveMarkerNote">保存</button></div>
+</form></dialog>
+<dialog id="workbenchDlg">
+  <div class="dlghead"><h2>设备与控制</h2><form method="dialog"><button class="close" aria-label="关闭">×</button></form></div>
+  <div class="controlSettings">
+    <div class="controlSku">
+      <label for="kitProfile">SKU 拓扑</label>
+      <select id="kitProfile">
+        <option value="single">单臂</option><option value="dual">双执行臂</option>
+      </select>
+      <button type="button" id="switchSku">切换 SKU</button>
+    </div>
+    <label id="controlHandRow"><span id="controlHandLabel">控制手柄</span><select id="controlHand">
+      <option value="right">右手柄</option><option value="left">左手柄</option>
+    </select></label>
+  </div>
+  <p id="controlState" role="status"></p>
+  <div class="controlFeedback">
+    <table><thead><tr><th>rad</th><th>J1</th><th>J2</th><th>J3</th><th>J4</th><th>J5</th><th>J6</th><th>夹爪</th></tr></thead>
+      <tbody id="controlArms"></tbody>
+    </table>
+  </div>
+  <div id="controlCameras" class="control-cameras"></div>
+  <div class="dlgfoot">
+    <button type="button" id="stopControl">停止</button>
+    <button type="button" id="startControl" class="primary">启动控制</button>
+  </div>
+</dialog>
+<dialog id="originalExportDlg" aria-labelledby="originalExportTitle">
+  <div class="dlghead"><h2 id="originalExportTitle">导出原始录制</h2><form method="dialog"><button id="originalExportClose" class="close" aria-label="关闭" hidden>×</button></form></div>
+  <p id="originalExportStatus" role="status"></p>
+  <progress id="originalExportBar" max="100" aria-labelledby="originalExportStatus"></progress>
+</dialog>
+<dialog id="lerobotExportDlg">
+  <div class="dlghead"><h2>LeRobot v3.0 导出</h2><form method="dialog"><button class="close" aria-label="关闭">×</button></form></div>
+  <p id="lerobotExportScope"></p>
+  <label>导出 FPS<input id="lerobotFps" type="number" min="1" max="30" value="20"></label>
+  <div id="lerobotProgress" hidden>
+    <div><strong id="lerobotStage" role="status"></strong><strong id="lerobotPercent"></strong></div>
+    <progress id="lerobotBar" max="100" aria-labelledby="lerobotStage"></progress>
+    <div><span id="lerobotCurrent"></span><span id="lerobotElapsed"></span></div>
+  </div>
+  <p id="lerobotExportStatus" role="status"></p>
+  <div class="dlgfoot">
+    <button type="button" id="lerobotOpen" disabled>打开目录</button>
+    <button type="button" id="lerobotStart" class="primary">生成数据集</button>
+  </div>
+</dialog>
+<dialog id="helpDlg" aria-labelledby="helpTitle">
+  <div class="dlghead"><h2 id="helpTitle">手柄操作帮助</h2><button type="button" class="close" aria-label="关闭" data-close>×</button></div>
+  <ul class="vrHelp">
+    <li>在设备连接区连接 PICO。单臂可在「设备与控制」选择控制手柄。</li>
+    <li>按住侧键跟随，松开保持。食指扳机控制夹爪。</li>
+    <li id="vrSessionHelp">B／Y 双击进入或退出遥操，长按 1 秒开始或结束录制。</li>
+    <li id="vrMarkerHelp">A／X 单击或键盘 M 可在录制中打点。</li>
+  </ul>
+</dialog>
+<script type="module" src="/vr-preview.js"></script><div class="toast" id="toast" role="status" hidden></div><script type="module" src="/ui.js"></script></body></html>

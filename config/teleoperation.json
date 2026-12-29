@@ -1,0 +1,20 @@
+{
+  "pico": {
+    "profiles": {
+      "single": {"arms": {"arm": "selected"}, "operation_hand": "right"},
+      "dual": {"arms": {"left": "left", "right": "right"}, "operation_hand": "right"}
+    },
+    "double_click_ms": 350,
+    "long_press_ms": 1000,
+    "bindings": {
+      "secondary": {"double_click": "toggle_teleop", "long_press": "record"},
+      "primary": {"press": "mark"}
+    },
+    "haptics": {
+      "toggle_teleop": [0.40, 50, 300, 2],
+      "record": [0.28, 85, 0, 1],
+      "mark": [0.20, 25, 0, 1]
+    },
+    "auto_start_on_record": true
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "channels": {
+    "wrist_camera": {
+      "enabled": true,
+      "hz": 30
+    },
+    "arm_joints": {
+      "enabled": true,
+      "hz": 30,
+      "fields": [
+        "position",
+        "velocity",
+        "torque",
+        "status"
+      ]
+    },
+    "gripper": {
+      "enabled": true,
+      "hz": 30,
+      "fields": [
+        "position",
+        "velocity",
+        "torque",
+        "status"
+      ]
+    },
+    "vr_input": {
+      "enabled": true,
+      "fields": ["position", "rotation_xyzw", "buttons", "tracking_valid"]
+    }
+  }
+}

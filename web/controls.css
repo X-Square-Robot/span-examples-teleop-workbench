@@ -1,0 +1,295 @@
+.controls .phase { background: #efefef; color: var(--brand-gray); }
+.controls:has(.record.active) .phase,
+.controls:has(.markerPause:not([hidden])) .phase { background: #efefef; color: var(--brand-gray); }
+.controls { --controls-inset: 12px; }
+.controls > .cardhead { padding-inline: var(--controls-inset); }
+.armActions { padding: 0 var(--controls-inset) 10px; gap: 6px; }
+.armActions button { min-width: 0; }
+.resetButton { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.resetButton svg { flex: none; }
+.recorderBar {
+  display: flex; align-items: center; justify-content: space-between; gap: 7px;
+  padding: 8px 12px; background: #fafafa; border-top: 1px solid var(--line);
+}
+#recordIndicator { min-width: 0; color: #606060; }
+.recorderStatus { display: flex; align-items: center; gap: 6px; font-size: 11px; line-height: 1.25; font-weight: 600; }
+.recordLight { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #777; }
+#recordIndicator[data-state="recording"] { color: #aa2541; }
+#recordIndicator[data-state="recording"] .recordLight { background: #ee4244; }
+#recordIndicator[data-state="paused"] { color: #805500; }
+#recordIndicator[data-state="paused"] .recordLight { background: #e3a418; }
+#time { display: block; margin-top: 2px; font: 650 20px/1.1 var(--sans); letter-spacing: .015em; font-variant-numeric: tabular-nums; }
+#captureButtons { flex: none; }
+#record { padding: 6px 8px; font-size: 12px; min-height: 32px; }
+.controls .markerBar { padding: 7px 12px 9px; }
+.controls .markerPause { padding: 3px 12px 10px; }
+@media (max-width: 1150px) and (min-width: 701px) {
+  .armActions button { padding-inline: 3px; font-size: 12px; }
+  .recorderBar { padding-inline: 10px; }
+  #record { padding-inline: 6px; }
+}
+
+.control-cameras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 0.5rem;
+}
+.control-cameras figure { margin: 0; }
+.control-cameras img { display: block; max-width: 100%; height: auto; }
+#playExtraState { white-space: pre-wrap; }
+#recordHint { margin: 0; padding: 0 12px 9px; font-size: 12px; }
+
+#workbenchDlg { width: 670px; }
+.controlSettings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.controlSettings label { display: grid; gap: 6px; margin: 0; min-width: 0; }
+.controlSettings select { width: 100%; min-width: 0; }
+.controlSku { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; grid-column: 1 / -1; }
+.controlSku label, .controlSettings:has(#controlHandRow[hidden]) > label:first-of-type { grid-column: 1 / -1; }
+#controlState { margin: 16px 0 8px; overflow-wrap: anywhere; }
+#controlState.formerror { color: var(--danger); }
+.controlFeedback { overflow-x: auto; border: 1px solid var(--line); border-radius: 7px; }
+.controlFeedback table { text-align: center; font-variant-numeric: tabular-nums; }
+.controlFeedback :is(th, td) { padding: 7px 6px; }
+.controlFeedback th:first-child { text-align: left; padding-left: 10px; }
+#controlArms th { position: static; background: transparent; color: var(--ink); border-top: 1px solid var(--line); }
+#controlCameras:not(:empty) { margin-top: 14px; gap: 12px; }
+#controlCameras figcaption { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+#controlCameras img { width: 100%; height: clamp(110px, 23dvh, 200px); object-fit: contain; background: #242830; border-radius: 7px; }
+#workbenchDlg .dlgfoot { border-top: 1px solid var(--line); padding-top: 14px; }
+@media (max-width: 480px) {
+  .controlSettings { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Keep the operation cards aligned with the viewport and task rail. */
+.topBrand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.topBrand .topname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.top .right { justify-self: end; }
+.workspaceNav { display: flex; align-self: stretch; gap: 12px; }
+.workspaceNav button {
+  background: transparent; border: 0; border-radius: 0;
+  color: var(--muted); white-space: nowrap;
+  border-bottom: 2px solid transparent; padding: 4px 9px;
+}
+.workspaceNav button[aria-current="page"] { color: var(--ink); border-bottom-color: var(--brand-violet); }
+
+.visualDesk { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+.visualDesk :is(.viewDeck, .viewEmpty) { grid-row: 2; }
+.visualDesk :is(.joints, .previewCaption) { grid-row: 3; }
+.inputTools {
+  grid-row: 4; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px;
+  padding: 7px 10px; border-top: 1px solid var(--line);
+}
+.inputTools > button, .inputFeedback summary { font-size: 12px; }
+.inputFeedback { min-width: 0; }
+.inputFeedback[open] { flex-basis: 100%; }
+.inputFeedback summary { cursor: pointer; padding: 6px 2px; }
+#vrPreviewStatus { color: var(--muted); margin-inline-start: 5px; overflow-wrap: anywhere; }
+.inputFeedbackBody { border-top: 1px solid var(--line); padding: 0 3px 4px; }
+#vrPreviewData { margin: 6px 0; max-height: 116px; overflow: auto; white-space: pre-wrap; font-size: 11px; }
+
+.ctrlcol { grid-template-rows: auto auto auto minmax(112px, 1fr); overflow: auto; }
+.ctrlcol .currentTaskName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+#taskInfoTitle, #taskDetails { flex: none; }
+#taskInfoScroll { max-height: 136px; }
+.records .tools { flex-wrap: wrap; }
+.recordControls .recorderBar { border-top: 0; background: transparent; }
+.recordControls #recordIndicator { display: flex; align-items: center; gap: 7px; }
+.recordControls #time { margin: 0; font-size: 13px; }
+.captureActions { padding: 0 12px 9px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+.captureActions #record, .captureActions #mark { min-width: 0; white-space: normal; }
+.recordControls .markerBar { padding: 0 12px 9px; }
+.recordControls .markerPause { padding: 3px 12px 10px; }
+.libraryPage { padding: 16px clamp(12px, 3vw, 42px); }
+.libraryPage .libraryBody { height: calc(100dvh - var(--header-height) - 90px); background: var(--surface); }
+.libraryPage .folderDetail .cardhead { padding: 10px 15px; }
+.vrHelp { padding-inline-start: 22px; }
+.vrHelp li + li { margin-top: 8px; }
+
+@media (max-width: 700px) {
+  :root { --header-height: 83px; }
+  .top { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 0 4px; }
+  .top .right { grid-column: 2; grid-row: 1; }
+  .top .right button { padding-inline: 6px; font-size: 11px; }
+  .workspaceNav { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+  .topBrand .topline, .topBrand .topname { display: none; }
+  .workspace:not([data-panel=library]) .ctrlcol { display: grid; grid-template-rows: auto auto; }
+  .workspace[data-panel=library] .ctrlcol { grid-template-rows: auto auto auto minmax(112px, 1fr); }
+  .libraryPage .folderDetail .cardhead { flex-wrap: wrap; }
+}
+@media (max-width: 700px) and (max-height: 800px) {
+  .workspace:not([data-panel=library]) { grid-template-rows: minmax(155px, 1fr) auto; overflow: auto; }
+}
+
+#taskInfoScroll #openFolder { margin-top: 5px; }
+@media (min-width: 701px) {
+  .heading { display: none; }
+}
+@media (min-width: 1001px) {
+  .workspace { --panel-min: clamp(266px, 24vw, 345px); }
+}
+.records .cardhead .inline { flex-shrink: 0; }
+
+#captureDlg { width: 620px; }
+.settingsTabs {
+  display: flex; gap: 16px; border-bottom: 1px solid var(--line); margin: 8px 0 14px;
+}
+.settingsTabs button {
+  background: transparent; color: var(--muted); border: 0; border-radius: 0;
+  border-bottom: 2px solid transparent; padding: 8px 0;
+}
+.settingsTabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--brand-violet); }
+#recordOptionsPanel .markerSetting { margin: 8px 0; }
+
+.playdlg { width: 1020px; }
+.playdlg .playviews > div { max-height: 30dvh; }
+.dualReplay #playHead { grid-column: 2; grid-row: 1; }
+.dualReplay #playRightWrist { grid-column: 1; grid-row: 2; }
+.armReadiness {
+  display: grid; gap: 5px; margin-inline: var(--controls-inset);
+  padding-block: 8px 10px; border-top: 1px solid var(--line);
+}
+.armReadinessRow { display: grid; grid-template-columns: 4em minmax(0, 1fr); align-items: center; gap: 8px; font-size: 11px; }
+html[lang="en"] .armReadinessRow { grid-template-columns: 5.5em minmax(0, 1fr); }
+.armReadinessBadges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.armReadinessBadge {
+  position: relative; display: inline-flex; align-items: center; gap: 4px;
+  justify-content: center; padding: 3px 4px; border-radius: 4px;
+  text-align: center; line-height: 1.25; min-height: 21px;
+  color: #146c53; background: #eaf6f1;
+}
+.armReadinessBadge::before { content: '✓'; font-weight: 700; }
+.armReadinessBadge[data-ready="false"] { color: #854a06; background: #fff2dc; }
+.armReadinessBadge[data-ready="false"]::before { content: '!'; }
+.armReadinessStatus { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#vrMarkerNoteRow { display: grid; gap: 4px; margin-top: 8px; }
+#vrMarkerNote { justify-self: start; min-width: 0; width: min(100%, 12.5rem); }
+.playdlg .transport {
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: start; gap: 8px; margin-top: 10px; padding: 8px;
+  background: var(--bg); border-radius: 8px;
+}
+.transport #playTime { align-self: start; margin-top: 7px; white-space: nowrap; }
+.playScrubber { min-width: 0; padding-top: 6px; }
+.playScrubber #timeline { display: block; margin: 0; }
+.playScrubber .markerTicks { margin-inline: 7px; }
+.playSamples { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+.playSamples .cardhead { flex-wrap: wrap; margin-bottom: 8px; }
+.playSamples select { max-width: 100%; padding: 5px 8px; }
+.playChartPlot { position: relative; height: 155px; border-radius: 7px; background: #f8f7fc; }
+#playChart { display: block; width: 100%; height: 100%; cursor: crosshair; }
+#playChartCursor { position: absolute; top: 12px; bottom: 24px; width: 1px; background: #544d60; pointer-events: none; }
+.playChartLegend { display: flex; flex-wrap: wrap; gap: 4px 13px; margin-block: 5px; }
+.playChartLegend span { font: 12px/1.4 var(--mono); }
+.playChartLegend span::before {
+  content: ""; display: inline-block; width: 11px; height: 3px; margin: 0 5px 3px 0;
+  background: var(--series-color); border-radius: 2px;
+}
+.playSampleDetails { margin-block: 6px; }
+.playSampleDetails summary { color: var(--accent); cursor: pointer; font-size: 12px; }
+@media (max-width: 520px) {
+  .playdlg .transport { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .playScrubber { grid-row: 2; grid-column: 1 / -1; }
+}
+
+#captureDlg.dualCapture { width: 680px; }
+.dualCapture .streamCards { gap: 14px; margin: 10px 0; }
+.dualCapture .streamSection h3 { margin: 0 0 6px; font-size: 13px; }
+.dualCapture .streamGrid { display: grid; gap: 6px; }
+.dualCapture .streamPair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dualCapture .streamCard { min-width: 0; padding: 7px 10px; }
+.dualCapture .streamHeader > label:first-child {
+  font-weight: 700;
+  font-synthesis: weight;
+}
+:lang(zh) .dualCapture .streamHeader > label:first-child {
+  font-family: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", var(--sans);
+}
+.dualCapture .streamFields { margin-top: 5px; gap: 4px 8px; }
+.dualCapture .streamFields label { gap: 4px; }
+.dualCapture .streamCard input.streamHz { width: 58px; padding: 4px 6px; }
+.dualCapture .dlgfoot { border-top: 1px solid var(--line); padding-top: 12px; }
+@media (max-width: 520px) {
+  .dualCapture .streamPair { grid-template-columns: minmax(0, 1fr); }
+}
+
+.workspaceNav button[aria-current="page"], .asidehead strong, #newTask, .visionToolbar h2,
+.visionActions button, .visionActions summary, .visionModel, .ctrlcol h2, #opStatus,
+#recordIndicator, .captureActions button, .currentTaskName, .cardAction,
+.top .right button, .inputTools > button, .inputFeedback summary {
+  font-weight: 700;
+  font-synthesis: weight;
+}
+.top .right button, #newTask, #teleopToggle, .captureActions button,
+.inputTools > button, .inputFeedback summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+#newTask { min-height: 36px; }
+.visionActions { display: flex; align-items: center; gap: 4px; }
+.visualDesk:not(.dualVision) #singleTools { margin-inline-start: auto; }
+.dualVision .visionToolbar { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; }
+.dualVision .viewModes { display: none; }
+.dualVision .visionActions { justify-self: center; padding: 2px; border-radius: 7px; background: var(--bg); }
+.dualVision .visionActions > .viewActions { margin: 0; }
+.dualVision #viewSettingsToggle { border-color: transparent; }
+.dualVision #viewSettingsToggle .vIcon:first-child { display: none; }
+.visionModel { justify-self: end; display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 11px; }
+.visionModel > span { border-radius: 4px; padding: 2px 5px; background: var(--bg); }
+.operationStatus { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 var(--controls-inset) 7px; font-size: 12px; }
+.operationStatus > span { color: var(--muted); }
+.dualFollowStatus { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 var(--controls-inset) 8px; }
+.dualFollowStatus > span { padding: 2px 5px; border-radius: 4px; background: var(--bg); font-size: 11px; }
+.dualFollowStatus > .following { background: var(--accent-soft); color: var(--accent); }
+#vrTrackingSummary.tracked { color: #146c53; background: #eaf6f1; }
+.captureActions { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.captureActions .record::before { content: none; }
+#taskInfoTitle { color: var(--muted); font-size: 12px; }
+#taskDetails[aria-expanded="true"] svg { transform: rotate(180deg); }
+#viewAllRecords svg, #taskDetails svg { width: 12px; height: 12px; }
+.inputTools { gap: 3px 9px; }
+.inputTools > button { padding: 4px; border-color: transparent; }
+.inputFeedback summary { list-style: none; }
+.inputFeedback summary::-webkit-details-marker { display: none; }
+.inputFeedback[open] summary .vIcon:nth-of-type(2) { transform: rotate(180deg); }
+@container vision (max-width: 610px) { .visionModel b { display: none; } }
+@container vision (max-width: 380px) {
+  .dualVision .visionToolbar { grid-template-columns: auto 1fr; }
+  .dualVision .visionActions { justify-self: end; }
+  .visionModel { display: none; }
+}
+
+.visualDesk:not(.dualVision) .visionToolbar { gap: 6px 10px; }
+.visualDesk:not(.dualVision) .visionModel { margin-inline-start: auto; }
+.singleDeck[data-primary="pose"] .poseTile > .tileLabel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--brand-gray);
+  font-size: 11px;
+  font-weight: 700;
+  font-synthesis: weight;
+}
+.singleDeck[data-primary="pose"] .poseTile > .tileLabel svg { display: none; }
+
+
+#taskInfo > .cardhead { min-height: 50px; gap: 9px; }
+#taskInfo .currentTaskName { font-size: 14px; font-weight: 700; }
+.recentList { min-height: 0; overflow: auto; padding: 0 12px; }
+#episodes { list-style: none; padding: 0; margin: 0; }
+.recentEpisode {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+}
+.recentEpisode + .recentEpisode { border-top: 1px solid var(--line); }
+.recentEpisodeHeading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 7px; }
+.recentEpisodeHeading strong { overflow-wrap: anywhere; font-size: 14px; font-weight: 700; }
+.recentEpisodeStatus { color: #146c53; font-size: 11px; }
+.recentEpisodeStatus.interrupted { color: var(--danger); }
+.recentEpisodeMeta { color: var(--muted); font-size: 11px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+#recordEmpty { margin: 0; padding: 9px 0; text-align: start; color: var(--muted); font-size: 12px; }
+#taskDetails > span, #viewAllRecords > span { position: static; clip-path: none; width: auto; height: auto; }

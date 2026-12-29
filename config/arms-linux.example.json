@@ -1,0 +1,216 @@
+{
+    "dual": {
+        "left": {
+            "can": "can2",
+            "arm_type": "HyV2",
+            "camera": null,
+            "vr_config": {
+                "ee_frame": "gripper_base_link",
+                "controller_to_base_xyzw": [
+                    0,
+                    0,
+                    0,
+                    1
+                ],
+                "gripper_range": [
+                    0.0,
+                    1.526
+                ]
+            },
+            "demo_vr": {
+                "workspace_xyz": [
+                    [
+                        -1.0,
+                        1.0
+                    ],
+                    [
+                        -1.0,
+                        1.0
+                    ],
+                    [
+                        -1.0,
+                        1.0
+                    ]
+                ],
+                "scale": 1.0,
+                "max_position_step": 0.005,
+                "max_rotation_step": 0.025,
+                "joint_step": 0.04,
+                "joint_bounds": [
+                    [
+                        -2.7925,
+                        2.7925
+                    ],
+                    [
+                        0.0,
+                        3.665191
+                    ],
+                    [
+                        -2.7925,
+                        0.0
+                    ],
+                    [
+                        -1.570796,
+                        1.570796
+                    ],
+                    [
+                        -1.570796,
+                        1.570796
+                    ],
+                    [
+                        -1.919862,
+                        1.919862
+                    ],
+                    [
+                        0.0,
+                        1.526
+                    ]
+                ],
+                "max_joint_step": 0.04
+            }
+        },
+        "right": {
+            "can": "can3",
+            "arm_type": "HyV2",
+            "camera": null,
+            "vr_config": {
+                "ee_frame": "gripper_base_link",
+                "controller_to_base_xyzw": [
+                    0,
+                    0,
+                    0,
+                    1
+                ],
+                "gripper_range": [
+                    0.0,
+                    1.526
+                ]
+            },
+            "demo_vr": {
+                "workspace_xyz": [
+                    [
+                        -1.0,
+                        1.0
+                    ],
+                    [
+                        -1.0,
+                        1.0
+                    ],
+                    [
+                        -1.0,
+                        1.0
+                    ]
+                ],
+                "scale": 1.0,
+                "max_position_step": 0.005,
+                "max_rotation_step": 0.025,
+                "joint_step": 0.04,
+                "joint_bounds": [
+                    [
+                        -2.7925,
+                        2.7925
+                    ],
+                    [
+                        0.0,
+                        3.665191
+                    ],
+                    [
+                        -2.7925,
+                        0.0
+                    ],
+                    [
+                        -1.570796,
+                        1.570796
+                    ],
+                    [
+                        -1.570796,
+                        1.570796
+                    ],
+                    [
+                        -1.919862,
+                        1.919862
+                    ],
+                    [
+                        0.0,
+                        1.526
+                    ]
+                ],
+                "max_joint_step": 0.04
+            }
+        },
+        "external_cameras": {
+            "head": null
+        }
+    },
+    "single": {
+        "arm": {
+            "can": "can3",
+            "arm_type": "HyV2",
+            "camera": null,
+            "vr_config": {
+                "ee_frame": "gripper_base_link",
+                "controller_to_base_xyzw": [
+                    0,
+                    0,
+                    0,
+                    1
+                ],
+                "gripper_range": [
+                    0.0,
+                    1.526
+                ]
+            },
+            "demo_vr": {
+                "workspace_xyz": [
+                    [
+                        -1.0,
+                        1.0
+                    ],
+                    [
+                        -1.0,
+                        1.0
+                    ],
+                    [
+                        -1.0,
+                        1.0
+                    ]
+                ],
+                "scale": 1.0,
+                "max_position_step": 0.005,
+                "max_rotation_step": 0.025,
+                "joint_step": 0.04,
+                "joint_bounds": [
+                    [
+                        -2.7925,
+                        2.7925
+                    ],
+                    [
+                        0.0,
+                        3.665191
+                    ],
+                    [
+                        -2.7925,
+                        0.0
+                    ],
+                    [
+                        -1.570796,
+                        1.570796
+                    ],
+                    [
+                        -1.570796,
+                        1.570796
+                    ],
+                    [
+                        -1.919862,
+                        1.919862
+                    ],
+                    [
+                        0.0,
+                        1.526
+                    ]
+                ],
+                "max_joint_step": 0.04
+            }
+        }
+    }
+}
