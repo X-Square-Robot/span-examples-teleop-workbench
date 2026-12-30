@@ -110,4 +110,4 @@ adb install -r "/实际路径/xxx.apk"
 [workbench]: https://github.com/X-Square-Robot/span-examples-teleop-workbench
 [workbench-releases]: https://github.com/X-Square-Robot/span-examples-teleop-workbench/releases
 [pico-releases]: https://github.com/X-Square-Robot/span-examples-pico-input/releases
-[sdk-releases]: https://github.com/X-Square-Robot/span_sdk/releases
+[sdk-releases]: https://github.com/X-Square-Robot/span-sdk/releases
